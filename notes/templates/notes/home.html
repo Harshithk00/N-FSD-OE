@@ -1,0 +1,43 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+<div class="section-header">
+    <h1>Explore Study Materials</h1>
+    <p>Find notes and resources for all your subjects in one place.</p>
+</div>
+
+{% if subjects %}
+    <div class="grid">
+        {% for subject in subjects %}
+            <a href="{% url 'subject_detail' subject.id %}" class="card-link">
+                <div class="card">
+                    <h3>{{ subject.name }}</h3>
+                    <p>{{ subject.description|default:"No description available."|truncatechars:100 }}</p>
+                    <span class="btn-outline">View Notes</span>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h2>No Subjects Found</h2>
+        <p>There are currently no subjects available. Be the first to upload a note and create one!</p>
+    </div>
+{% endif %}
+
+{% if recent_notes %}
+    <div class="section-header" style="margin-top: 4rem;">
+        <h2>Recently Uploaded Notes</h2>
+    </div>
+    <div class="grid">
+        {% for note in recent_notes %}
+            <div class="card">
+                <h3>{{ note.title }}</h3>
+                <p><strong>Subject:</strong> {{ note.subject.name }}<br>
+                <small>Uploaded: {{ note.uploaded_at|date:"M d, Y" }}</small></p>
+                <a href="{{ note.file.url }}" class="btn-outline" target="_blank">Download PDF</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}Upload Note - Notes Hub{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1>Upload a Note</h1>
+    <p>Share your knowledge with others by uploading a PDF note.</p>
+</div>
+
+<div class="form-container">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small style="color: var(--text-muted); display: block; margin-top: 0.25rem;">{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <small style="color: #ef4444; display: block; margin-top: 0.25rem;">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn-submit">Upload Note</button>
+    </form>
+</div>
+{% endblock %}
